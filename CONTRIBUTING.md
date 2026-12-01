@@ -32,7 +32,7 @@ Request features on the [Issue Tracker].
 
 ## How to set up your development environment
 
-The package supports Python 3.10 and newer. Use Python 3.13 for the pre-commit and documentation sessions. Development requires these tools:
+The package supports Python 3.10 and newer. Use Python 3.13 for the development environment and for running Poetry and Nox. Nox runs the test and type-checking sessions with the Python version selected for each session. Development requires these tools:
 
 - [Poetry] 2.3 or newer
 - [Nox]

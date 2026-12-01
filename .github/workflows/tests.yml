@@ -46,7 +46,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python 3.13 for CI tools
+        id: tooling-python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+
       - name: Set up Python ${{ matrix.python }}
+        if: matrix.python != '3.13'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: ${{ matrix.python }}
@@ -67,13 +74,13 @@ jobs:
 
       - name: Install Poetry
         run: |
-          pipx install --pip-args "-c ${{ github.workspace }}/.github/workflows/constraints.txt" poetry
+          pipx install --python "${{ steps.tooling-python.outputs.python-path }}" --pip-args "-c ${{ github.workspace }}/.github/workflows/constraints.txt" poetry
           pipx inject poetry poetry-plugin-export
           poetry --version
 
       - name: Install Nox
         run: |
-          pipx install --pip-args "-c ${{ github.workspace }}/.github/workflows/constraints.txt" nox
+          pipx install --python "${{ steps.tooling-python.outputs.python-path }}" --pip-args "-c ${{ github.workspace }}/.github/workflows/constraints.txt" nox
           pipx inject --pip-args "-c ${{ github.workspace }}/.github/workflows/constraints.txt" nox nox-poetry
           nox --version
 
